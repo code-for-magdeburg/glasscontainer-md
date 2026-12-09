@@ -1,0 +1,7 @@
+@use 'colors';
+
+.background {
+  // Leaves room for the icon button's 48px touch target, which would otherwise overflow the page.
+  padding-inline: 4px;
+  background: linear-gradient(90deg, colors.$background-color-1 60%, colors.$background-color-2);
+}
