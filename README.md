@@ -1,23 +1,40 @@
-# GlascontainerMagdeburg
+# Glascontainer Magdeburg
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 12.2.9.
+Karte und Liste der Glascontainer in Magdeburg, ein Projekt von [Code for Magdeburg](https://github.com/code-for-magdeburg).
 
-## Development server
+Gebaut mit [Angular](https://angular.dev) 22, Angular Material und [Leaflet](https://leafletjs.com).
+Alle Seiten werden beim Build vorgerendert (statische Ausgabe, kein Server nötig) und als statische Assets
+über Cloudflare Workers ausgeliefert.
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The app will automatically reload if you change any of the source files.
+## Voraussetzungen
 
-## Code scaffolding
+Node.js 24 (siehe `.nvmrc`, mindestens 24.15).
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+```bash
+npm ci
+```
 
-## Build
+## Entwicklung
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+```bash
+npm start            # Dev-Server auf http://localhost:4200/
+npm test             # Unit-Tests (Vitest)
+npm run build        # Produktionsbuild + Prerendering nach dist/glascontainer-magdeburg/browser
+```
 
-## Running unit tests
+## Daten
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+- `public/container.geojson`: Standorte der Container (Karte)
+- `src/app/shared/containers.ts`: Containerliste (Liste)
 
-## Running end-to-end tests
+## Deployment
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+GitHub Actions (`.github/workflows/deploy.yml`) baut bei jedem Push auf `develop` oder `prod` und
+veröffentlicht mit Wrangler (`wrangler.toml`):
+
+| Branch    | Worker    |
+| --------- | --------- |
+| `prod`    | `prod`    |
+| `develop` | `develop` |
+
+Benötigte Repository-Secrets: `API_KEY` (Cloudflare Global API Key) und `EMAIL`.

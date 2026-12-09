@@ -1,16 +1,28 @@
-@import './assets/styles/material-theming.scss';
-@import './assets/styles/_colors';
+@use '@angular/material' as mat;
+@use 'colors';
 
-html, body {
-  background-color: $background;
-  min-height: 100vh;
-  margin: 0;
-  padding: 0;
-  min-width: 100vw;
+html {
+  color-scheme: light;
+  @include mat.theme(
+    (
+      color: mat.$orange-palette,
+      typography: Roboto,
+      density: 0,
+    )
+  );
 }
 
-html, body { height: 100%; }
-body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+html,
+body {
+  background-color: colors.$background;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Roboto, 'Helvetica Neue', sans-serif;
+}
 
 .flex {
   display: flex;

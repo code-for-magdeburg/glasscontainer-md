@@ -1,13 +1,15 @@
+# Cloudflare Worker serving the prerendered Angular app as static assets.
+# Deploy: `npx wrangler deploy --env=""` (branch prod) or `npx wrangler deploy --env develop`.
 name = "prod"
-type = "webpack"
-route = ''
-zone_id = ''
-usage_model = ''
-compatibility_flags = []
+account_id = "7e2b90214b54908925e00ef2f9f6465d"
+compatibility_date = "2026-12-01"
 workers_dev = true
-site = {bucket = "./dist/static",entry-point = "workers-site"}
-compatibility_date = "2021-10-19"
-account_id='7e2b90214b54908925e00ef2f9f6465d'
+
+[assets]
+directory = "./dist/glascontainer-magdeburg/browser"
+html_handling = "auto-trailing-slash"
+# Unknown paths get index.html, which redirects to /map.
+not_found_handling = "single-page-application"
 
 [env.develop]
 name = "develop"

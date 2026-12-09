@@ -1,22 +1,29 @@
 name: Test
-on: 
+
+on:
   push:
     branches-ignore:
-      - 'prod'
+      - prod
+  pull_request:
+
+permissions:
+  contents: read
 
 jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v2
-      - name: Use Node.js 14.x
-        uses: actions/setup-node@v1
-        with:
-          node-version: 14.x
+      - uses: actions/checkout@v7
 
-      - name: Setup
-        run: npm ci
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
 
       - name: Test
-        run: |
-          npm test -- --no-watch --no-progress --browsers=ChromeHeadlessCI
+        run: npm test -- --watch=false
+
+      - name: Build
+        run: npm run build
