@@ -24,6 +24,26 @@ body {
   font-family: Roboto, 'Helvetica Neue', sans-serif;
 }
 
+// Self-hosted icon font (@fontsource/material-icons, see angular.json); this is the class
+// <mat-icon> uses, as defined by Google's hosted stylesheet.
+.material-icons {
+  font-family: 'Material Icons';
+  font-weight: normal;
+  font-style: normal;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: 'liga';
+}
+
 .flex {
   display: flex;
 }
